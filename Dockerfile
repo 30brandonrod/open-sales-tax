@@ -40,6 +40,11 @@ RUN poetry install --no-interaction --no-ansi --only-root
 # ============================================================================
 FROM python:3.11-slim-bookworm AS runtime
 
+# The data restore command streams SQL dumps through psql.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
